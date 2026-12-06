@@ -1,21 +1,12 @@
-MIT License
+Muse Software YouTube Automation
+Copyright (c) 2026 the channel owner. All rights reserved.
 
-Copyright (c) 2026 mustansariqbal17-ux
+PLACEHOLDER — the owner will choose and insert a licence (for example
+MIT or Apache-2.0) before public release. Until then, no licence is
+granted to copy, modify or redistribute this code.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Third-party components keep their own terms:
+- Stock footage: Coverr licence (https://coverr.co/license).
+- Map data: Natural Earth (public domain).
+- AI model and search services: CommandCode and Parallel terms apply
+  to your own accounts.

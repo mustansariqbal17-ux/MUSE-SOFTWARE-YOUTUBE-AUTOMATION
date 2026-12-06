@@ -1,0 +1,865 @@
+{
+ "beats": [
+  {
+   "name": "Fewer than 250 words",
+   "narration": "Fewer than two hundred and fifty words. That is the entire declaration three presidents signed in Shenzhen. Donald Trump, Xi Jinping and Vladimir Putin sat down together on the nineteenth of November, the first time the leaders of America, China and Russia have ever met three-way. A new order, the world was told. Three weeks later, here is what actually happened.",
+   "pills": [
+    {
+     "anchor": "Fewer than two hundred and fifty words",
+     "big": "FEWER THAN 250 WORDS",
+     "small": "THE WHOLE DECLARATION"
+    },
+    {
+     "anchor": "nineteenth of November",
+     "big": "19 NOVEMBER",
+     "small": "SHENZHEN"
+    },
+    {
+     "anchor": "first time the leaders of America China and Russia",
+     "big": "FIRST TIME IN HISTORY",
+     "small": "THREE-WAY SUMMIT"
+    },
+    {
+     "anchor": "Three weeks later",
+     "big": "THREE WEEKS LATER",
+     "small": "WHAT ACTUALLY HAPPENED"
+    }
+   ],
+   "scenes": [
+    {
+     "fallback_keywords": [
+      "city skyline sunset",
+      "city aerial"
+     ],
+     "keywords": "city skyline dusk aerial",
+     "type": "coverr"
+    }
+   ]
+  },
+  {
+   "name": "Why it matters",
+   "narration": "Why it matters is simple. These are the three largest nuclear powers on Earth, and between them they sit on the United Nations Security Council with vetoes. If they agree on new rules, the rules change for everyone. If they agree on nothing, that tells you something too. This video reads the declaration line by line, tests its one concrete promise, and checks the one real result of November diplomacy. The short answer: the photograph was historic. The paper was not.",
+   "pills": [
+    {
+     "anchor": "three largest nuclear powers",
+     "big": "3 NUCLEAR POWERS",
+     "small": "THE LARGEST ON EARTH"
+    },
+    {
+     "anchor": "Security Council with vetoes",
+     "big": "SECURITY COUNCIL",
+     "small": "WITH VETOES"
+    },
+    {
+     "anchor": "one concrete promise",
+     "big": "ONE CONCRETE PROMISE",
+     "small": "TESTED"
+    },
+    {
+     "anchor": "photograph was historic",
+     "big": "PHOTOGRAPH: HISTORIC",
+     "small": "PAPER: NOT"
+    }
+   ],
+   "scenes": [
+    {
+     "fallback_keywords": [
+      "city night",
+      "city lights"
+     ],
+     "keywords": "city night lights aerial",
+     "type": "coverr"
+    },
+    {
+     "fallback_keywords": [
+      "skyscrapers",
+      "office buildings"
+     ],
+     "from": "This video reads the declaration",
+     "keywords": "skyscrapers looking up",
+     "type": "coverr"
+    }
+   ]
+  },
+  {
+   "name": "Three addresses",
+   "narration": "Start with the map, because this story has three addresses. Shenzhen, in southern China, where the three men met at Kylin Villa on the sidelines of the Asia-Pacific summit. The closed-door session lasted about an hour and twenty minutes. Before it, Trump met Putin one-on-one, their first meeting since August last year, and Xi, their third this year. Putin and Xi had met for the fiftieth time the day before. Xi hosted. Xi opened. And not a single European was in the room, while European security was on the table.",
+   "pills": [
+    {
+     "anchor": "three addresses",
+     "big": "THREE ADDRESSES",
+     "small": "ONE STORY"
+    },
+    {
+     "anchor": "Kylin Villa",
+     "big": "KYLIN VILLA",
+     "small": "SHENZHEN"
+    },
+    {
+     "anchor": "hour and twenty minutes",
+     "big": "1 HOUR 20 MINUTES",
+     "small": "CLOSED DOOR"
+    },
+    {
+     "anchor": "first meeting since August last year",
+     "big": "TRUMP-PUTIN",
+     "small": "FIRST SINCE AUGUST 2025"
+    },
+    {
+     "anchor": "third this year",
+     "big": "TRUMP-XI",
+     "small": "THIRD THIS YEAR"
+    },
+    {
+     "anchor": "fiftieth time the day before",
+     "big": "PUTIN-XI",
+     "small": "50TH MEETING"
+    },
+    {
+     "anchor": "not a single European was in the room",
+     "big": "NO EUROPEAN",
+     "small": "IN THE ROOM"
+    }
+   ],
+   "scenes": [
+    {
+     "fallback_keywords": [
+      "city aerial china",
+      "modern city aerial"
+     ],
+     "keywords": "asian city aerial",
+     "type": "coverr"
+    },
+    {
+     "from": "Shenzhen in southern China",
+     "map": {
+      "highlights": [
+       "United States of America",
+       "Russia",
+       "China"
+      ],
+      "labels": [
+       {
+        "gold": true,
+        "lat": 38.9,
+        "lon": -77.04,
+        "text": "WASHINGTON"
+       },
+       {
+        "gold": true,
+        "lat": 55.76,
+        "lon": 37.62,
+        "text": "MOSCOW"
+       },
+       {
+        "gold": true,
+        "lat": 39.9,
+        "lon": 116.4,
+        "text": "BEIJING"
+       },
+       {
+        "dy": -14,
+        "gold": true,
+        "lat": 22.55,
+        "lon": 114.06,
+        "sub": "19 NOVEMBER",
+        "text": "SHENZHEN"
+       }
+      ],
+      "view": "world"
+     },
+     "type": "map",
+     "until": "where the three men met"
+    },
+    {
+     "fallback_keywords": [
+      "glass building",
+      "modern architecture"
+     ],
+     "from": "where the three men met",
+     "keywords": "modern glass building facade",
+     "type": "coverr"
+    }
+   ]
+  },
+  {
+   "name": "Step one: read the paper",
+   "narration": "Step one: read the paper. The declaration has four points. Reform the United Nations. Increase the production and supply of refined petroleum products. Protect the immunity of state officials from the International Criminal Court. And a nuclear war cannot be won and must never be fought. Now count what a real agreement needs. Numbers: none. Dates: none. A mechanism to make any of it happen: none. Ukraine is not mentioned. Iran is not mentioned. Putin said it himself afterwards: the summit set no ambitious goals, and nobody would be forced to comply.",
+   "pills": [
+    {
+     "anchor": "declaration has four points",
+     "big": "4 POINTS",
+     "small": "THE DECLARATION"
+    },
+    {
+     "anchor": "Reform the United Nations",
+     "big": "POINT 1",
+     "small": "REFORM THE UN"
+    },
+    {
+     "anchor": "refined petroleum products",
+     "big": "POINT 2",
+     "small": "MORE REFINED FUEL"
+    },
+    {
+     "anchor": "International Criminal Court",
+     "big": "POINT 3",
+     "small": "ICC MUST NOT ABUSE JURISDICTION"
+    },
+    {
+     "anchor": "nuclear war cannot be won",
+     "big": "POINT 4",
+     "small": "NEVER BE FOUGHT"
+    },
+    {
+     "anchor": "Numbers none",
+     "big": "NUMBERS: NONE",
+     "small": "DATES: NONE"
+    },
+    {
+     "anchor": "mechanism to make any of it happen none",
+     "big": "MECHANISM: NONE",
+     "small": "UKRAINE NOT MENTIONED"
+    },
+    {
+     "anchor": "no ambitious goals",
+     "big": "PUTIN: NO AMBITIOUS GOALS",
+     "small": "NOBODY FORCED TO COMPLY"
+    }
+   ],
+   "scenes": [
+    {
+     "fallback_keywords": [
+      "paper documents",
+      "writing desk"
+     ],
+     "keywords": "documents paper desk",
+     "type": "coverr"
+    },
+    {
+     "document": {
+      "footer": "White House text, 19 Nov 2026 · fewer than 250 words in total",
+      "lines": [
+       "1. Reform the United Nations.",
+       "2. Increase the production and supply",
+       "    of refined petroleum products.",
+       "3. State consent and immunity of state",
+       "    officials; the ICC must not abuse",
+       "    its jurisdiction.",
+       "4. A nuclear war cannot be won and",
+       "    must never be fought."
+      ],
+      "states": [
+       {
+        "highlight": [
+         0
+        ]
+       },
+       {
+        "from": "Increase the production and supply",
+        "highlight": [
+         1,
+         2
+        ]
+       }
+      ],
+      "subtitle": "United States · Russia · China — Shenzhen, 19 November 2026",
+      "title": "DECLARATION TOWARD PEACE"
+     },
+     "from": "Reform the United Nations",
+     "type": "document",
+     "until": "Protect the immunity of state officials"
+    },
+    {
+     "fallback_keywords": [
+      "city traffic",
+      "street aerial"
+     ],
+     "from": "Protect the immunity of state officials",
+     "keywords": "city street traffic",
+     "type": "coverr"
+    },
+    {
+     "chart": {
+      "categories": [
+       "POINTS",
+       "NUMBERS",
+       "DATES",
+       "MECHANISMS"
+      ],
+      "colors": [
+       "gold",
+       "red",
+       "red",
+       "red"
+      ],
+      "subtitle": "Declaration toward Peace, 19 Nov 2026 · fewer than 250 words",
+      "title": "THE DECLARATION, COUNTED",
+      "type": "bar",
+      "values": [
+       4,
+       0,
+       0,
+       0
+      ],
+      "ylim": [
+       0,
+       5
+      ],
+      "yticks": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     "from": "Numbers none",
+     "type": "chart",
+     "until": "mechanism to make any of it happen"
+    },
+    {
+     "fallback_keywords": [
+      "columns building",
+      "city building"
+     ],
+     "from": "mechanism to make any of it happen",
+     "keywords": "government building exterior",
+     "type": "coverr"
+    }
+   ]
+  },
+  {
+   "name": "Step two: the fuel promise",
+   "narration": "Step two: test the one concrete promise, more fuel. It follows a deal announced in October: Russian diesel for American and world markets, three hundred thousand tons at once, then five hundred thousand in November, then a million. The Shenzhen declaration repeated the pledge with no volumes, no dates and no routes. On the day it was published, Brent crude moved three cents. A week later, three tankers were hit in the Strait of Hormuz. The market read the declaration, and shrugged.",
+   "pills": [
+    {
+     "anchor": "three hundred thousand tons at once",
+     "big": "300,000 TONS",
+     "small": "AT ONCE"
+    },
+    {
+     "anchor": "five hundred thousand in November",
+     "big": "500,000 TONS",
+     "small": "IN NOVEMBER"
+    },
+    {
+     "anchor": "no volumes no dates and no routes",
+     "big": "NO VOLUMES",
+     "small": "NO DATES, NO ROUTES"
+    },
+    {
+     "anchor": "Brent crude moved three cents",
+     "big": "BRENT MOVED",
+     "small": "3 CENTS"
+    },
+    {
+     "anchor": "three tankers were hit",
+     "big": "3 TANKERS HIT",
+     "small": "STRAIT OF HORMUZ"
+    },
+    {
+     "anchor": "market read the declaration and shrugged",
+     "big": "THE MARKET",
+     "small": "SHRUGGED"
+    }
+   ],
+   "scenes": [
+    {
+     "fallback_keywords": [
+      "industrial plant",
+      "factory pipes"
+     ],
+     "keywords": "oil refinery industrial",
+     "type": "coverr"
+    },
+    {
+     "chart": {
+      "categories": [
+       "AT ONCE\nPROMISED",
+       "NOVEMBER\nPROMISED",
+       "AFTER THAT\nPROMISED",
+       "DELIVERED\nTO THE US"
+      ],
+      "colors": [
+       "dim",
+       "dim",
+       "gold",
+       "red"
+      ],
+      "subtitle": "October deal, repeated at Shenzhen · tons",
+      "title": "RUSSIAN DIESEL: PROMISED VS DELIVERED",
+      "type": "bar",
+      "value_labels": [
+       "300,000",
+       "500,000",
+       "1,000,000",
+       "0 CARGOES"
+      ],
+      "values": [
+       300,
+       500,
+       1000,
+       0
+      ],
+      "ylim": [
+       0,
+       1200
+      ],
+      "ytick_labels": [
+       "0",
+       "250k",
+       "500k",
+       "750k",
+       "1m"
+      ],
+      "yticks": [
+       0,
+       250,
+       500,
+       750,
+       1000
+      ]
+     },
+     "from": "three hundred thousand tons at once",
+     "type": "chart",
+     "until": "then a million"
+    },
+    {
+     "fallback_keywords": [
+      "ship ocean",
+      "harbour boats"
+     ],
+     "from": "then a million",
+     "keywords": "cargo ship sea aerial",
+     "type": "coverr"
+    }
+   ]
+  },
+  {
+   "name": "Step three: the prisoner swap",
+   "narration": "Step three: the one real result, and it did not come from Shenzhen. On the tenth and eleventh of November, American mediators brought Russia and Ukraine together in Abu Dhabi for the first time since February. They agreed in principle on the largest prisoner exchange of the war: twelve hundred to thirteen hundred people each side, promised before Christmas. As of this week, it has not happened. Russia says it handed over a list of eleven hundred and seventy-five names and Ukraine picked only a hundred and seventeen. Ukraine denies it. The exchange is stuck on lists.",
+   "pills": [
+    {
+     "anchor": "tenth and eleventh of November",
+     "big": "10-11 NOVEMBER",
+     "small": "ABU DHABI"
+    },
+    {
+     "anchor": "first time since February",
+     "big": "FIRST TALKS",
+     "small": "SINCE FEBRUARY"
+    },
+    {
+     "anchor": "largest prisoner exchange of the war",
+     "big": "LARGEST EXCHANGE",
+     "small": "OF THE WAR"
+    },
+    {
+     "anchor": "twelve hundred to thirteen hundred people each side",
+     "big": "1,200 TO 1,300",
+     "small": "EACH SIDE"
+    },
+    {
+     "anchor": "promised before Christmas",
+     "big": "PROMISED",
+     "small": "BEFORE CHRISTMAS"
+    },
+    {
+     "anchor": "eleven hundred and seventy-five names",
+     "big": "1,175 NAMES",
+     "small": "ON THE LIST"
+    },
+    {
+     "anchor": "only a hundred and seventeen",
+     "big": "ONLY 117",
+     "small": "PICKED, RUSSIA SAYS"
+    },
+    {
+     "anchor": "stuck on lists",
+     "big": "STUCK ON LISTS",
+     "small": "NOT EXCHANGED"
+    }
+   ],
+   "scenes": [
+    {
+     "fallback_keywords": [
+      "city skyline desert",
+      "modern city sunset"
+     ],
+     "keywords": "desert city skyline",
+     "type": "coverr"
+    },
+    {
+     "chart": {
+      "categories": [
+       "AGREED\nEACH SIDE",
+       "NAMES ON\nRUSSIA LIST",
+       "PICKED\n(RUSSIA SAYS)",
+       "EXCHANGED\nSO FAR"
+      ],
+      "colors": [
+       "gold",
+       "teal",
+       "dim",
+       "red"
+      ],
+      "subtitle": "Abu Dhabi agreement, 10-11 Nov · status as of 2 Dec",
+      "title": "THE PRISONER EXCHANGE, COUNTED",
+      "type": "bar",
+      "value_labels": [
+       "1,200-1,300",
+       "1,175",
+       "117",
+       "0"
+      ],
+      "values": [
+       1250,
+       1175,
+       117,
+       0
+      ],
+      "ylim": [
+       0,
+       1500
+      ],
+      "yticks": [
+       0,
+       500,
+       1000,
+       1500
+      ]
+     },
+     "from": "twelve hundred to thirteen hundred people each side",
+     "type": "chart",
+     "until": "As of this week"
+    },
+    {
+     "fallback_keywords": [
+      "paperwork",
+      "office desk"
+     ],
+     "from": "As of this week",
+     "keywords": "office paperwork desk",
+     "type": "coverr"
+    }
+   ]
+  },
+  {
+   "name": "The same night: Poland",
+   "narration": "Here is the twist. Within hours of the declaration, Russia launched one of the largest air assaults of the war: more than a hundred missiles and four hundred drones at Ukraine. Two Russian cruise missiles and a jet-powered drone came down in south-eastern Poland, about thirty-five kilometres from an allied exercise. Nobody was hurt. Poland called it an intentional provocation. That is why the Yalta comparison fails. In February nineteen forty-five, three victors divided a continent they had won together. Nobody won anything at Shenzhen. The declaration promised peace. The war went on the same night.",
+   "pills": [
+    {
+     "anchor": "Within hours of the declaration",
+     "big": "WITHIN HOURS",
+     "small": "THE SAME NIGHT"
+    },
+    {
+     "anchor": "more than a hundred missiles and four hundred drones",
+     "big": "100+ MISSILES",
+     "small": "400 DRONES"
+    },
+    {
+     "anchor": "thirty-five kilometres from an allied exercise",
+     "big": "35 KM",
+     "small": "FROM ALLIED EXERCISE"
+    },
+    {
+     "anchor": "Nobody was hurt",
+     "big": "NOBODY HURT",
+     "small": "POLAND"
+    },
+    {
+     "anchor": "intentional provocation",
+     "big": "INTENTIONAL PROVOCATION",
+     "small": "POLAND"
+    },
+    {
+     "anchor": "February nineteen forty-five",
+     "big": "YALTA, FEB 1945",
+     "small": "THREE VICTORS"
+    },
+    {
+     "anchor": "Nobody won anything at Shenzhen",
+     "big": "NOBODY WON ANYTHING",
+     "small": "AT SHENZHEN"
+    },
+    {
+     "anchor": "war went on the same night",
+     "big": "THE WAR WENT ON",
+     "small": "THE SAME NIGHT"
+    }
+   ],
+   "scenes": [
+    {
+     "fallback_keywords": [
+      "town night",
+      "village evening"
+     ],
+     "keywords": "small town night lights",
+     "type": "coverr"
+    },
+    {
+     "from": "came down in south-eastern Poland",
+     "map": {
+      "dim": [
+       "Ukraine"
+      ],
+      "highlights": [
+       "Poland"
+      ],
+      "labels": [
+       {
+        "gold": true,
+        "lat": 52.23,
+        "lon": 21.01,
+        "sub": "MISSILES DOWN 19-20 NOV",
+        "text": "POLAND"
+       },
+       {
+        "dy": -16,
+        "gold": false,
+        "lat": 50.45,
+        "lon": 30.52,
+        "text": "KYIV"
+       },
+       {
+        "dy": -16,
+        "gold": false,
+        "lat": 44.49,
+        "lon": 34.16,
+        "sub": "FEB 1945",
+        "text": "YALTA"
+       }
+      ],
+      "view": "europe"
+     },
+     "type": "map",
+     "until": "Nobody was hurt"
+    },
+    {
+     "fallback_keywords": [
+      "old town street",
+      "village street"
+     ],
+     "from": "Nobody was hurt",
+     "keywords": "european village street",
+     "type": "coverr"
+    }
+   ]
+  },
+  {
+   "name": "The trade clock",
+   "narration": "And the clock that matters is not in the declaration at all. In Shenzhen, Trump and Xi agreed to draw up an action plan: no details, no date. Washington got no extension of the trade truce, and the suspension of Chinese rare-earth controls still expires on the tenth of January. Beijing moved its pause on gallium, germanium and antimony to the twenty-seventh of January. Washington is proposing a new tariff of up to twenty percent, or forty if talks fall short. The two presidents meet again in Miami in mid-December.",
+   "pills": [
+    {
+     "anchor": "action plan no details no date",
+     "big": "ACTION PLAN",
+     "small": "NO DETAILS, NO DATE"
+    },
+    {
+     "anchor": "no extension of the trade truce",
+     "big": "NO EXTENSION",
+     "small": "OF THE TRADE TRUCE"
+    },
+    {
+     "anchor": "expires on the tenth of January",
+     "big": "EXPIRES 10 JANUARY",
+     "small": "RARE-EARTH CONTROLS"
+    },
+    {
+     "anchor": "twenty-seventh of January",
+     "big": "27 JANUARY",
+     "small": "GALLIUM PAUSE MOVED"
+    },
+    {
+     "anchor": "tariff of up to twenty percent",
+     "big": "TARIFF UP TO 20%",
+     "small": "OR 40% IF TALKS FALL SHORT"
+    },
+    {
+     "anchor": "Miami in mid-December",
+     "big": "MIAMI",
+     "small": "MID-DECEMBER"
+    }
+   ],
+   "scenes": [
+    {
+     "fallback_keywords": [
+      "port containers",
+      "shipping port"
+     ],
+     "keywords": "container port cranes",
+     "type": "coverr"
+    },
+    {
+     "fallback_keywords": [
+      "containers aerial",
+      "cargo ship port",
+      "container ship",
+      "cargo ship",
+      "ship sea"
+     ],
+     "from": "Washington got no extension of the trade truce",
+     "keywords": "cargo containers ship",
+     "type": "coverr"
+    }
+   ]
+  },
+  {
+   "name": "The verdict",
+   "narration": "So here is the verdict. Xi won the optics: he hosted the first trilateral in history and kept the trade truce in a holding pattern. Trump got the photograph. But three presidents produced no date, no number and no mechanism, and that is not a new order. The danger is the idea underneath: great powers agreeing they should face fewer outside constraints, from the United Nations, from the courts, from the rules. Watch the prisoner lists, the January deadline, and Miami.",
+   "pills": [
+    {
+     "anchor": "Xi won the optics",
+     "big": "XI WON THE OPTICS",
+     "small": "HOSTED THE FIRST TRILATERAL"
+    },
+    {
+     "anchor": "Trump got the photograph",
+     "big": "TRUMP GOT",
+     "small": "THE PHOTOGRAPH"
+    },
+    {
+     "anchor": "no date no number and no mechanism",
+     "big": "NO DATE, NO NUMBER",
+     "small": "NO MECHANISM"
+    },
+    {
+     "anchor": "not a new order",
+     "big": "NOT A NEW ORDER",
+     "small": "THE VERDICT"
+    },
+    {
+     "anchor": "fewer outside constraints",
+     "big": "FEWER CONSTRAINTS",
+     "small": "THE IDEA UNDERNEATH"
+    },
+    {
+     "anchor": "Watch the prisoner lists",
+     "big": "WATCH: LISTS",
+     "small": "JANUARY DEADLINE, MIAMI"
+    }
+   ],
+   "scenes": [
+    {
+     "fallback_keywords": [
+      "harbor sunrise",
+      "boats marina"
+     ],
+     "keywords": "harbour dawn boats",
+     "type": "coverr"
+    },
+    {
+     "fallback_keywords": [
+      "city dusk",
+      "skyline evening"
+     ],
+     "from": "danger is the idea underneath",
+     "keywords": "city sunset skyline",
+     "type": "coverr"
+    }
+   ]
+  },
+  {
+   "name": "No new order",
+   "narration": "Three presidents. One room. Fewer than two hundred and fifty words. Three weeks later, the world looks exactly as it did. Tomorrow, Ukraine needs a hundred and fifteen billion euros, and Europe cannot agree. <YOUR CHANNEL NAME>. Subscribe for the next one.",
+   "pills": [
+    {
+     "anchor": "Three presidents One room",
+     "big": "3 PRESIDENTS, ONE ROOM",
+     "small": "FEWER THAN 250 WORDS"
+    },
+    {
+     "anchor": "hundred and fifteen billion euros",
+     "big": "TOMORROW: UKRAINE",
+     "small": "115 BILLION EUROS"
+    },
+    {
+     "anchor": "Maps Money and Collapse",
+     "big": "250 WORDS, NO NEW ORDER",
+     "small": "SUBSCRIBE FOR THE NEXT ONE"
+    }
+   ],
+   "scenes": [
+    {
+     "fallback_keywords": [
+      "sunrise sea",
+      "dawn ocean"
+     ],
+     "keywords": "sunrise over water",
+     "type": "coverr"
+    }
+   ]
+  }
+ ],
+ "description": {
+  "answer": "Three presidents met in Shenzhen — and three weeks later, there is no new order. The declaration ran to fewer than 250 words, set no date and no number, and nothing has followed it: missiles landed on NATO soil the same night, and the prisoner swap is stuck on lists.",
+  "hashtags": [
+   "#Shenzhen",
+   "#Trump",
+   "#Putin",
+   "#XiJinping",
+   "#Yalta",
+   "#Ukraine",
+   "#Russia",
+   "#China",
+   "#NATO",
+   "#Poland",
+   "#Geopolitics",
+   "#Peace",
+   "#YourChannel",
+   "#Documentary",
+   "#History"
+  ],
+  "sources": [
+   "Summit and declaration: Trump, Xi and Putin at Kylin Villa, Shenzhen, 19 Nov 2026, about 1 hour 20 minutes, first US-China-Russia trilateral; Declaration toward Peace (White House text), four points, fewer than 250 words, no number/date/mechanism (Dawn, Korea Times, Unruly, Indian Express).",
+   "Poland night of 19-20 Nov: 110+ missiles and 400 drones at Ukraine; two cruise missiles and a jet drone down in south-eastern Poland, ~35 km from an allied exercise, nobody hurt; Tusk: intentional provocation (Atlantic Digest, Northern Casebook).",
+   "Fuel: October diesel deal 300,000/500,000/1,000,000 tons, no US cargo yet; Brent moved three cents on 19 Nov (AInvest, Vektora).",
+   "Prisoner exchange: Abu Dhabi 10-11 Nov agreed 1,200-1,300 each side before Christmas; as of 2 Dec stuck on disputed lists, 1,175 vs 117 (AP, Babel.ua/Anadolu).",
+   "Trade clock: truce suspension expires 10 Jan 2027, no extension in Shenzhen; tariff up to 20%/40% proposed; Miami G20 mid-December (Reuters)."
+  ]
+ },
+ "output": {
+  "height": 1080,
+  "width": 1920
+ },
+ "shorts": [
+  {
+   "ranges": [
+    {
+     "beat": 1,
+     "from": "A new order the world was told"
+    },
+    {
+     "beat": 10
+    }
+   ],
+   "title": "3 Presidents, 250 Words, No Order"
+  },
+  {
+   "ranges": [
+    {
+     "beat": 7,
+     "from": "Here is the twist",
+     "until": "Nobody was hurt"
+    }
+   ],
+   "title": "Missiles Fell on Poland That Night"
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   {
+    "color": "gold",
+    "text": "250"
+   },
+   {
+    "color": "white",
+    "text": "WORDS"
+   }
+  ],
+  "motif": "document"
+ },
+ "title": "Shenzhen: 3 Presidents, No New Order"
+}

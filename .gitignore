@@ -1,0 +1,30 @@
+# Secrets — never commit keys
+.env
+*.env
+.env.*
+
+# Caches and intermediates
+automation/cache/
+**/work/
+__pycache__/
+*.pyc
+
+# Media and renders
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.m4a
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# Logs and local state
+*.log
+brain-usage.log
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
