@@ -37,10 +37,11 @@ def save_registry(reg):
         json.dump(reg, f, indent=1)
 
 
-def search(keywords, page_size=20):
+def search(keywords, page_size=20, vertical=False):
     r = run(['python3', HELPER, 'search', keywords,
              '--page-size', str(page_size),
-             '--filter', 'is_vertical:false,-is_ai_generated:true'],
+             '--filter', f"is_vertical:{str(vertical).lower()},"
+                         '-is_ai_generated:true'],
             check=False)
     if r.returncode != 0:
         raise PipelineError(f"Coverr search failed for {keywords!r}: {r.stderr[-500:]}")
@@ -65,15 +66,22 @@ def _relevance(hit, keywords):
                if len(w) > 2 and w in words)
 
 
-def _rank(hit, need_s, keywords=''):
+def _rank(hit, need_s, keywords='', vertical=False):
     dur = float(hit.get('duration') or 0)
     width = hit.get('max_width') or 0
+    height = hit.get('max_height') or 0
     rel = _relevance(hit, keywords)
+    if vertical:
+        # Shorts: full-height vertical first (1080x1920 target; true
+        # vertical UHD is rare on Coverr, largest rendition still used)
+        res = (0 if height >= 1920 else 1 if height >= 1280 else 2)
+    else:
+        res = (0 if width >= 3840 else 1 if width >= 1920 else 2)
     return (
         0 if rel else 1,                    # on-topic first
         -rel,                               # more keyword matches first
         0 if dur >= need_s else 1,          # long enough
-        0 if width >= 3840 else 1 if width >= 1920 else 2,  # UHD, HD, rest
+        res,                                # UHD/full-height, HD, rest
         abs(dur - max(need_s, 8)),          # then closest duration
     )
 
@@ -91,11 +99,14 @@ def _download(clip_id, dest):
     return ping_ok
 
 
-def fetch_scene(scene, need_s, cache_dir, excluded_ids):
+def fetch_scene(scene, need_s, cache_dir, excluded_ids, vertical=False,
+                title_blocklist=()):
     """Pick + download one clip for a coverr scene.
 
     Returns dict(id, title, path, width, height, duration, premium, ping_ok).
     excluded_ids: registry + already-chosen ids for this video.
+    vertical=True searches 9:16 stock for Shorts (largest rendition,
+    same licence/reject rules).
     """
     os.makedirs(cache_dir, exist_ok=True)
     pinned = scene.get('clip_id')
@@ -109,13 +120,17 @@ def fetch_scene(scene, need_s, cache_dir, excluded_ids):
                        'is_premium': None}]
     else:
         for keywords in keyword_sets:
-            hits = search(keywords)
+            hits = search(keywords, vertical=vertical)
             usable = [h for h in hits
                       if not h.get('is_ai_generated')
                       and h.get('downloadable')
-                      and (h.get('max_width') or 0) > (h.get('max_height') or 0)
+                      and not any(b in (h.get('title') or '').lower()
+                                  for b in title_blocklist)
+                      and (((h.get('max_height') or 0) > (h.get('max_width') or 0))
+                           if vertical else
+                           ((h.get('max_width') or 0) > (h.get('max_height') or 0)))
                       and h['id'] not in excluded_ids]
-            usable.sort(key=lambda h: _rank(h, need_s, keywords))
+            usable.sort(key=lambda h: _rank(h, need_s, keywords, vertical))
             log(f"  coverr {keywords!r}: {len(hits)} hits, {len(usable)} usable")
             candidates.extend(usable)
             if usable and _relevance(usable[0], keywords) \
@@ -139,6 +154,10 @@ def fetch_scene(scene, need_s, cache_dir, excluded_ids):
                 vs0 = video_stream(dest)
                 if vs0 and vs0['width'] < 3840:
                     have = False
+            if have and vertical and (hit.get('max_height') or 0) >= 1920:
+                vs0 = video_stream(dest)
+                if vs0 and vs0['height'] < 1920:
+                    have = False
             if not have:
                 ping_ok = _download(hit['id'], dest)
             vs = video_stream(dest)
@@ -147,7 +166,9 @@ def fetch_scene(scene, need_s, cache_dir, excluded_ids):
             info = dict(id=hit['id'], title=hit.get('title', ''),
                         path=dest, width=vs['width'], height=vs['height'],
                         duration=round(duration(dest), 2),
-                        premium=hit.get('is_premium'), ping_ok=ping_ok)
+                        premium=hit.get('is_premium'), ping_ok=ping_ok,
+                        relevance=_relevance(
+                            hit, ' '.join(k for k in keyword_sets if k)))
             log(f"  coverr picked {info['id']} {info['width']}x{info['height']} "
                 f"{info['duration']}s premium={info['premium']} ping={ping_ok}")
             return info

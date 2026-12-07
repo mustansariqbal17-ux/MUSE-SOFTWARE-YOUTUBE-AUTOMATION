@@ -774,11 +774,6 @@
      "anchor": "hundred and fifteen billion euros",
      "big": "TOMORROW: UKRAINE",
      "small": "115 BILLION EUROS"
-    },
-    {
-     "anchor": "Maps Money and Collapse",
-     "big": "250 WORDS, NO NEW ORDER",
-     "small": "SUBSCRIBE FOR THE NEXT ONE"
     }
    ],
    "scenes": [
@@ -826,40 +821,215 @@
  },
  "shorts": [
   {
-   "ranges": [
+   "title": "3 Presidents, 250 Words, No Order",
+   "hook_text": "250 WORDS. NO ORDER.",
+   "narration": "Two hundred and fifty words. That is the entire declaration three presidents signed in Shenzhen. Trump, Xi and Putin, the three largest nuclear powers on Earth, sat in one room. Four points: reform the United Nations, more refined fuel, protect leaders from the court, talk about nuclear risk. But read it closely. No date. No number. No mechanism. Three weeks later, the world looks exactly as it did. Two hundred and fifty words, and no new order.",
+   "loop_close": "Two hundred and fifty words, and no new order.",
+   "scenes": [
     {
-     "beat": 1,
-     "from": "A new order the world was told"
+     "keywords": "city skyline night",
+     "fallback_keywords": [
+      "city aerial"
+     ]
     },
     {
-     "beat": 10
+     "keywords": "desert road",
+     "fallback_keywords": [
+      "highway aerial"
+     ]
+    },
+    {
+     "keywords": "ocean waves",
+     "fallback_keywords": [
+      "sea coast"
+     ]
+    },
+    {
+     "keywords": "cargo ship",
+     "fallback_keywords": [
+      "ship sea"
+     ]
+    },
+    {
+     "keywords": "city traffic",
+     "fallback_keywords": [
+      "street city"
+     ]
+    },
+    {
+     "keywords": "mountain fog",
+     "fallback_keywords": [
+      "mountain aerial"
+     ]
+    },
+    {
+     "keywords": "airport runway",
+     "fallback_keywords": [
+      "airplane wing"
+     ]
+    },
+    {
+     "keywords": "city skyline night",
+     "fallback_keywords": [
+      "city aerial"
+     ]
     }
    ],
-   "title": "3 Presidents, 250 Words, No Order"
+   "pills": [
+    {
+     "anchor": "Two hundred and fifty words",
+     "big": "250 WORDS",
+     "small": "THE WHOLE DECLARATION"
+    },
+    {
+     "anchor": "No date",
+     "big": "NO DATE, NO NUMBER",
+     "small": "NO MECHANISM"
+    }
+   ],
+   "hashtags": [
+    "#Shenzhen",
+    "#Trump",
+    "#Putin",
+    "#XiJinping",
+    "#Yalta",
+    "#Ukraine",
+    "#Russia",
+    "#China",
+    "#NATO",
+    "#Poland",
+    "#Geopolitics",
+    "#Peace",
+    "#YourChannel",
+    "#Documentary",
+    "#History"
+   ]
   },
   {
-   "ranges": [
+   "title": "Missiles Fell on Poland That Night",
+   "hook_text": "100 MISSILES THAT NIGHT",
+   "narration": "One hundred missiles. Four hundred drones. That is what fell within hours of the Shenzhen declaration, in one of the largest air assaults of the war. Three presidents had just promised a safer world, in fewer than two hundred and fifty words. But the paper had no date, no number and no mechanism to stop anything. The declaration changed the photograph. It did not change the night. One hundred missiles, that same night.",
+   "loop_close": "One hundred missiles, that same night.",
+   "scenes": [
     {
-     "beat": 7,
-     "from": "Here is the twist",
-     "until": "Nobody was hurt"
+     "keywords": "storm clouds",
+     "fallback_keywords": [
+      "dark sky"
+     ]
+    },
+    {
+     "keywords": "city night",
+     "fallback_keywords": [
+      "city lights"
+     ]
+    },
+    {
+     "keywords": "snow field",
+     "fallback_keywords": [
+      "winter road"
+     ]
+    },
+    {
+     "keywords": "ocean waves",
+     "fallback_keywords": [
+      "sea storm"
+     ]
+    },
+    {
+     "keywords": "desert road",
+     "fallback_keywords": [
+      "highway night"
+     ]
+    },
+    {
+     "keywords": "mountain fog",
+     "fallback_keywords": [
+      "forest fog"
+     ]
+    },
+    {
+     "keywords": "city skyline",
+     "fallback_keywords": [
+      "city aerial"
+     ]
+    },
+    {
+     "keywords": "storm clouds",
+     "fallback_keywords": [
+      "dark sky"
+     ]
     }
    ],
-   "title": "Missiles Fell on Poland That Night"
+   "pills": [
+    {
+     "anchor": "One hundred missiles",
+     "big": "100 MISSILES",
+     "small": "400 DRONES"
+    },
+    {
+     "anchor": "no mechanism",
+     "big": "NO MECHANISM",
+     "small": "NOTHING TO STOP IT"
+    }
+   ],
+   "hashtags": [
+    "#Shenzhen",
+    "#Trump",
+    "#Putin",
+    "#XiJinping",
+    "#Yalta",
+    "#Ukraine",
+    "#Russia",
+    "#China",
+    "#NATO",
+    "#Poland",
+    "#Geopolitics",
+    "#Peace",
+    "#YourChannel",
+    "#Documentary",
+    "#History"
+   ]
   }
  ],
  "thumbnail": {
   "lines": [
    {
-    "color": "gold",
-    "text": "250"
+    "text": "250",
+    "color": "gold_bright"
    },
    {
-    "color": "white",
-    "text": "WORDS"
+    "text": "WORDS",
+    "color": "ivory"
    }
   ],
-  "motif": "document"
+  "composition": "intelligence_map",
+  "hero_prompt": "cinematic photomontage hero, one dominant subject, deep teal/obsidian + ivory/antique gold, clean negative space left third, no text, no fake logos, no living-person likeness",
+  "palette": {
+   "teal": "#164B54"
+  },
+  "map": {
+   "xlim": [
+    95,
+    145
+   ],
+   "ylim": [
+    15,
+    55
+   ],
+   "highlight": [
+    "China"
+   ],
+   "route": [
+    [
+     116.4,
+     39.9
+    ],
+    [
+     121.5,
+     25.0
+    ]
+   ]
+  }
  },
  "title": "Shenzhen: 3 Presidents, No New Order"
 }

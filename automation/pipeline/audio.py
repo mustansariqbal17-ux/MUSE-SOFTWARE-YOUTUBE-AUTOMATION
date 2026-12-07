@@ -40,14 +40,29 @@ def render_audio(raw_wav, work_dir):
     total = duration(raw_wav)
     meas = measure_loudnorm(raw_wav)
     log(f"  loudnorm measured I={meas['input_i']} TP={meas['input_tp']}")
-    ln = (f"loudnorm=I=-16:TP=-2.2:LRA=11:measured_I={meas['input_i']}"
-          f":measured_TP={meas['input_tp']}:measured_LRA={meas['input_lra']}"
-          f":measured_thresh={meas['input_thresh']}"
-          f":offset={meas['target_offset']}:linear=true")
     out = os.path.join(work_dir, 'audio-final.m4a')
-    run(['ffmpeg', '-y', '-v', 'error', '-i', raw_wav,
-         '-af', f'{ln},afade=t=out:st={total - 1:.2f}:d=1,aresample=48000',
-         '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', out])
+    # High-crest narration (quiet integrated, peaks near 0 dB) makes
+    # loudnorm fall back to dynamic compression at I=-16, which can
+    # drop envelope correlation under the 0.98 gate (Day 47: 0.9796,
+    # divergence 0). Step the target down until the envelope passes;
+    # QC loudness range is -17.5..-14.5 LUFS. If none pass, keep the
+    # I=-16 render so the caller still fails loudly.
+    for target in (-16, -16.5, -17, -17.5):
+        ln = (f"loudnorm=I={target}:TP=-2.2:LRA=11"
+              f":measured_I={meas['input_i']}"
+              f":measured_TP={meas['input_tp']}"
+              f":measured_LRA={meas['input_lra']}"
+              f":measured_thresh={meas['input_thresh']}"
+              f":offset={meas['target_offset']}:linear=true")
+        run(['ffmpeg', '-y', '-v', 'error', '-i', raw_wav,
+             '-af', f'{ln},afade=t=out:st={total - 1:.2f}:d=1,'
+                    'aresample=48000',
+             '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', out])
+        if envelope_check(raw_wav, out, f'audio-I{target}')['ok']:
+            if target != -16:
+                log(f'  loudnorm target stepped down to I={target} '
+                    'for envelope gate')
+            return out, meas
     return out, meas
 
 

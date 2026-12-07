@@ -48,6 +48,19 @@ history documentary channel (one long + two Shorts per day).
   content-hash cached; re-runs after a tweak redo only what changed.
 - **No clip reuse** — a used/rejected clip registry stops the same
   stock clip appearing in two videos.
+- **Trending Shorts, integrated** — the same single command also
+  produces 2 **original standalone Shorts** (own narration, never
+  crops of the long; original content is boosted, re-uploads are cut).
+  Format from 2026 Shorts research: hook in the first 1.5 seconds
+  (big on-screen hook text + spoken number/contradiction/question),
+  30–45s sweet spot, payoff delayed to the final seconds, burned-in
+  karaoke captions word-by-word (gold highlight, navy pill, safe
+  zones clear of the Shorts UI), hard cut every 2–4 seconds,
+  full-bleed vertical Coverr footage (largest rendition; relevant
+  landscape UHD centre-cropped when the vertical pool is thin), gold
+  number pills synced to the voice, and a loop-close final line
+  echoing the opening so the Short replays. No music (licence risk;
+  trending audio is no longer boosted).
 
 ## Architecture
 
@@ -70,7 +83,7 @@ history documentary channel (one long + two Shorts per day).
                         │  3 segment render (sync anchors)        │
                         │  4 separate audio render + loudnorm     │
                         │  5 assembly: pills, grade, fade, mux    │
-                        │  6 Shorts cut from the verified long    │
+                        │  6 standalone trending Shorts (v2)       │
                         │  7 QC: probe/envelope/split/frames      │
                         └──────────────────┬──────────────────────┘
                                            ▼
@@ -100,7 +113,8 @@ python3 automation/brain.py script \
 # 4. Model turns the approved script into a production spec
 python3 automation/brain.py spec --script script.md --out spec.json
 
-# 5. Render: video + 2 Shorts + thumbnail + QC report
+# 5. Render EVERYTHING in one command: long + thumbnail +
+#    description + 2 standalone trending Shorts + combined QC
 python3 automation/run.py spec.json out/
 
 # 6. HUMAN: check out/qc/contact-sheet.jpg + summary.txt,
@@ -167,10 +181,15 @@ sound like *your* channel.
 ## Spec format (summary)
 
 One JSON file describes the whole video: `title`, `thumbnail`
-(≤3 words + motif), `output` resolution, `description` (answer lines,
+(Cinematic Editorial 2027: 0–4 words, composition type, hero prompt/image
+— see [docs/THUMBNAIL_STYLE_GUIDE.md](docs/THUMBNAIL_STYLE_GUIDE.md)), `output` resolution, `description` (answer lines,
 numbered sources, exactly 15 hashtags), `beats[]` (narration text,
-ordered `scenes[]`, sync `pills[]`), and `shorts[]` (title + beat
-ranges). Scene types: `coverr` (keywords/fallbacks or pinned
+ordered `scenes[]`, sync `pills[]`), and `shorts[]` — standalone
+Short concepts: `title` (30–50 chars), `hook_text` (≤8 words with a
+number/contradiction/question), `narration` (55–100 words, hook in
+the first line, payoff last), `loop_close`, vertical-footage
+`scenes[]`, sync `pills[]`, exactly 15 `hashtags`. (Legacy range-cut
+shorts — title + beat ranges — still validate for old specs.) Scene types: `coverr` (keywords/fallbacks or pinned
 `clip_id`), `map`, `chart`, `document`, `still`. Scenes and pills are
 anchored to phrases in the narration, which is how sync is enforced.
 Validation fails loudly listing every problem before anything renders.
@@ -185,6 +204,7 @@ python3 automation/brain.py research --topic "<topic>" --out research.md
 python3 automation/brain.py topics --research research.md --out topics.json
 python3 automation/brain.py script --topic topic.txt --research research.md --out script.md
 python3 automation/brain.py spec --script script.md --out spec.json
+python3 automation/brain.py shorts --script script.md --out shorts-spec.json
 python3 automation/brain.py footage-review --spec spec.json \
     --candidates candidates.json --image out/qc/contact-sheet.jpg --out picks.json
 ```
@@ -197,9 +217,19 @@ Token usage is logged to `automation/brain-usage.log`. Typical spend:
 - **90% Coverr ultra-HD footage/photos**, highest resolution available;
   the remaining ~10% is own signature graphics only (maps, charts,
   document highlight).
+- **Thumbnails — Cinematic Editorial 2027**: one dominant subject,
+  professional photomontage, cinematic grade (obsidian/deep teal/ivory/
+  antique gold/crimson, adapted per story), 0–4 words in Anton, no heavy
+  outlines/arrows/clickbait templates, 3840×2160 master + 1280×720 copy,
+  3 A/B candidates. Full directive:
+  [docs/THUMBNAIL_STYLE_GUIDE.md](docs/THUMBNAIL_STYLE_GUIDE.md).
 - **Full sync**: footage, animations, headlines, highlights, thumbnail
   promise and description must match the voice at that exact moment.
 - **One AI model only**: DeepSeek V4.1 Flash. Hard-coded.
+- **Shorts rules validated in code**: title 30–50 chars, hook with
+  number/contradiction/question, loop-close required, ≥6 scenes,
+  verbatim anchors, exactly 15 hashtags; QC probes 1080×1920,
+  envelope, faststart and caption chunks per Short.
 - **Compliance**: licensed or own/generated material only; never
   sponsored partner content on Coverr (Shutterstock/iStock/PremiumBeat
   are not covered by the Coverr licence); honest titles/thumbnails;
@@ -245,6 +275,9 @@ Details in [docs/TOOLS.md](docs/TOOLS.md).
 - Free Parallel tier quota is unpublished; on HTTP 429 the research
   command exits with a clear message — wait, or supply your own
   research file.
+- Coverr's vertical pool is smaller and true vertical UHD is rare;
+  the renderer falls back to centre-cropping relevant landscape UHD.
+  Caption timing is proportional, like pill timing.
 - No music track (licence risk), no auto-upload (by design).
 
 ## Safety

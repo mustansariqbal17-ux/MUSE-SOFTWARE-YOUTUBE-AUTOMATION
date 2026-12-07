@@ -25,8 +25,22 @@ Compress by cutting subplots, never by speeding up the narration.
 
 - Title: contradiction or collapse framing, one named entity, one concrete
   number. 40–60 characters. No channel-name suffix.
-- Thumbnail: maximum 3 words, one big number or map detail, readable at
-  160px, promise exactly what the video delivers. Do not repeat title words.
+- Thumbnail — **Cinematic Editorial 2027** (full directive:
+  [THUMBNAIL_STYLE_GUIDE.md](THUMBNAIL_STYLE_GUIDE.md)): one dominant
+  subject, meaningful concept per video, professional photomontage,
+  cinematic lighting, natural shadows/depth, 0–4 powerful words in
+  Anton/Barlow Condensed ExtraBold/Inter Black, intelligent negative
+  space, complements the title (never repeats it), no misleading
+  imagery. Palette obsidian #101820 / deep teal #164B54 / ivory
+  #EDE5D5 / antique gold #B89A58 / crimson #B8292F, adapted per story.
+  Compositions: symbolic hero, historical power portrait, intelligence
+  map, investigative evidence, editorial photomontage. Avoid cheap
+  clickbait templates, heavy black outlines, random stock, repetitive
+  orange/red, circles/arrows/emojis, fake shocked faces, oversaturation,
+  artificial glow, generic SECRET/HIDDEN/SHOCKING. Three concepts per
+  video, licensed/public-domain imagery, typography rendered separately,
+  desktop+mobile preview, export 3 strongest at 3840×2160 (+1280×720
+  upload copy) for A/B testing, bottom-right clear.
 
 ## Visuals — 90% Coverr Pro ultra HD rule (owner, 2026-12-06)
 
@@ -74,10 +88,25 @@ Compress by cutting subplots, never by speeding up the narration.
 - Sources comment posted and pinned on the long. Shorts carry the
   related-video link to the long.
 
-## Shorts (2 per day, from the long's best moments)
+## Shorts (2 per day, standalone originals — v2, 2026-12-07)
 
-- 20–30 seconds, loopable, hook in the first second, own title of
-  30–50 characters, 15 hashtags, AI disclosure Yes, related-video link set.
+- ORIGINAL standalone edits (own narration, vertical Coverr Pro footage,
+  burned-in karaoke captions), never plain crops of the long — original
+  content boosted since Oct 2026, re-uploads cut.
+- 30–45 seconds (QC warns outside 28–48s); hook in the first 1.5s:
+  big on-screen hook text + spoken number/contradiction/question;
+  payoff delayed to the final seconds; one idea per Short.
+- Karaoke captions word-by-word (gold highlight, navy pill), safe
+  zones (nothing in top 15% / bottom 20% UI areas); most watch muted.
+- Hard cut / visual change every 2–4s, 9:16 full bleed, gold number
+  pills synced to spoken anchors; loop-close final line echoes the
+  opening (last cut reuses first clip) for seamless replay.
+- Own title 30–50 characters, 15 hashtags, AI disclosure Yes,
+  related-video link to the long set on upload; mention the full video
+  once near the end. No copyrighted/trending music.
+- Built autonomously: `brain.py shorts` (DeepSeek V4.1 Flash only)
+  writes concepts, `pipeline/shorts_v2.py` renders + QC; parent
+  vision-checks contact sheet before upload.
 
 ## Compliance gates (unchanged, hard rules)
 

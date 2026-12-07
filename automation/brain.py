@@ -8,6 +8,8 @@
   brain.py trending       [--count N] --out <topics.json>
   brain.py footage-review --spec <file> --candidates <file>
                           [--image <contact-sheet.jpg>] [--out <file>]
+  brain.py shorts         --script <script-v2.md|research> [--count N]
+                          --out <shorts-spec.json>
 
 research/trending search the web themselves via Parallel's FREE
 keyless MCP (no credential sent; rate-limited). The model has no
@@ -72,6 +74,11 @@ def main():
     p.add_argument("--count", type=int, default=8)
     p.add_argument("--out", required=True)
 
+    p = sub.add_parser("shorts")
+    p.add_argument("--script", required=True)
+    p.add_argument("--count", type=int, default=2)
+    p.add_argument("--out", required=True)
+
     p = sub.add_parser("footage-review")
     p.add_argument("--spec", required=True)
     p.add_argument("--candidates", required=True)
@@ -121,6 +128,18 @@ def main():
             print(f"[brain] Parallel calls: {stats['parallel_calls']} "
                   f"({stats['parallel_cached']} from cache)",
                   file=sys.stderr)
+        elif args.command == "shorts":
+            result, errors, entries = brain.shorts(
+                _read(args.script), count=args.count)
+            _emit(json.dumps(result, indent=2), args.out)
+            if errors:
+                print("[brain] shorts still invalid after repair:",
+                      file=sys.stderr)
+                for e in errors:
+                    print(f"  - {e}", file=sys.stderr)
+                _report_usage(entries)
+                return 1
+            print("[brain] shorts validation: PASS", file=sys.stderr)
         elif args.command == "footage-review":
             result, entries = brain.footage_review(
                 json.loads(_read(args.spec)),

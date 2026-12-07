@@ -57,7 +57,7 @@ Everything this system runs on, what each piece does, and what it costs.
 
 - Segment rendering, Ken Burns holds, gold-pill headline overlays
   (single-input drawtext graph), colour grade, loudnorm audio,
-  Shorts cropping, faststart muxing. ffprobe verifies every file.
+  standalone Shorts rendering (vertical crop/Ken Burns, karaoke captions, hook text), faststart muxing. ffprobe verifies every file.
 - Audio rule learned the hard way: narration is rendered separately
   and muxed with `-c:a copy`; audio inside the big video filter graph
   corrupted a track once. Envelope comparison gates every render.

@@ -57,18 +57,36 @@ consequence → verdict. End each act on an open loop.
   Examples that fit: "Hormuz: 3 Tankers Hit. Oil Fell Anyway. Why?",
   "GDP Up 4.3%, Jobs Down 6,000: Fed Decides Tomorrow",
   "Ukraine Needs €115 Billion. Europe Can't Agree".
-- **Thumbnail:** maximum 3 words, one big number or map detail, readable
-  at 160px, no repeated title words, promise exactly what the video
-  delivers. Navy/gold typeset style ("24 OF 27", "THE DOT PLOT").
+- **Thumbnail — Cinematic Editorial 2027 (Master Directive V2.0,
+  full guide docs/THUMBNAIL_STYLE_GUIDE.md):** one dominant subject, meaningful
+  concept per video, professional photomontage, cinematic lighting, natural
+  shadows/depth, strong hierarchy, mobile readability, 0–4 powerful words,
+  Anton/Barlow Condensed ExtraBold/Inter Black, intelligent negative space,
+  complements the title (never repeats it), historical figures/archival/
+  maps/objects when appropriate, no misleading imagery. Palette: obsidian
+  #101820, deep teal #164B54, ivory #EDE5D5, antique gold #B89A58, crimson
+  #B8292F — adapted per story, never forced. Compositions: symbolic
+  cinematic hero / historical power portrait / geopolitical intelligence
+  map / investigative evidence / conceptual editorial photomontage. AVOID
+  cheap clickbait templates, excessive black outlines, random stock,
+  repetitive orange/red, unnecessary circles/arrows/emojis, fake shocked
+  faces, oversaturation, artificial glow, generic SECRET/HIDDEN/SHOCKING.
+  Workflow: 3 different concepts, licensed/public-domain imagery, grade,
+  typography separate, desktop+mobile preview, reject weak, export 3
+  strongest 3840×2160 (+1280 copy) for A/B test, bottom-right clear.
 - **Description:** first two lines answer the title's question in plain,
   keyword-rich language. Then chapters at actual timestamps, numbered
   sources, credits (Coverr, Natural Earth). **Exactly 15 hashtags** at
   the very end, top 3 first (more than 15 makes YouTube ignore all).
   Tags field filled toward 500 characters.
 - **Pinned comment:** numbered sources, posted and pinned on the long.
-- **Shorts:** 2 per day from the long's best moments, 20–30 seconds,
-  loopable, hook in the first second, own title 30–50 characters,
-  15 hashtags, related-video link to the long.
+- **Shorts:** 2 per day, ORIGINAL standalone edits (own narration +
+  vertical Coverr footage + karaoke captions — never crops of the
+  long; original content boosted since Oct 2026). 30–45 seconds, hook
+  in the first 1.5s (number/contradiction/question on screen + spoken),
+  payoff in the final seconds, cut every 2–4s, loop-close line echoing
+  the opening, own title 30–50 characters, 15 hashtags, AI disclosure
+  Yes, related-video link to the long. No copyrighted music.
 
 ## Visuals — 90% Coverr UHD + full sync (owner rules, hard)
 

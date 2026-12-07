@@ -67,20 +67,34 @@ python3 automation/brain.py script \
 
 **Stop. Fact-check `script.md` against the sources in `research.md`.**
 Fix anything wrong, trim narration to ~760–850 words, confirm the
-title is honest and the thumbnail text (≤3 words) doesn't repeat it.
+title is honest and the thumbnail (Cinematic Editorial 2027, 0–4 words,
+see THUMBNAIL_STYLE_GUIDE.md) complements it without repeating it.
 This human gate is not optional.
 
 ```bash
 # d) Turn the approved script into a production spec (validated JSON).
+#    The spec includes 2 standalone trending-Short concepts.
 python3 automation/brain.py spec --script script.md --out spec.json
+#    (Or generate Shorts separately and merge the array into the spec:
+#     python3 automation/brain.py shorts --script script.md --out shorts.json)
 
-# e) Render.
+# e) Render EVERYTHING in one command: long + thumbnail + description
+#    + 2 standalone trending Shorts + combined QC.
 python3 automation/run.py spec.json out/
 ```
 
 Outputs in `out/`: `video-long-final.mp4`, `video-short-main.mp4`,
-`video-short-2.mp4`, `thumbnail-1280.jpg`, `description.txt`,
-`report.json`, `summary.txt`, and `qc/` frames.
+`video-short-2.mp4`, `thumbnail-3840.jpg` + `thumbnail-1280.jpg`,
+`description.txt`,
+`report.json`, `summary.txt`, and `qc/` frames (incl. Shorts contact
+sheets + hook/caption frames).
+
+**Trending Shorts format (built in):** original standalone edits, not
+crops — hook text + spoken number/contradiction/question in the first
+1.5s, 30–45s, payoff in the final seconds, burned-in karaoke captions
+(word-by-word, gold highlight, safe zones), hard cut every 2–4s,
+full-bleed vertical Coverr footage, loop-close line echoing the
+opening. The validator rejects Shorts without a real hook/loop.
 
 ## 4. Quality-check before upload
 
@@ -94,7 +108,7 @@ Outputs in `out/`: `video-long-final.mp4`, `video-short-main.mp4`,
    Optionally let the model pre-judge:
    `python3 automation/brain.py footage-review --spec spec.json --candidates candidates.json --image out/qc/contact-sheet.jpg --out picks.json`
 3. Watch the first 30 seconds and spot-check headline sync against
-   the voice.
+   the voice. Check each Short's hook frame (first 2s) and captions.
 
 ## 5. Upload (manual, by design)
 
@@ -120,7 +134,13 @@ and run step (e). Key rules:
 - Map/chart/document scenes are tight inserts; footage carries ~90%
   of screen time.
 - One gold pill per spoken number/place/date.
-- Exactly 15 hashtags, top 3 first; thumbnail ≤3 words.
+- Exactly 15 hashtags, top 3 first; thumbnail 0–4 words, Cinematic
+  Editorial 2027 style (docs/THUMBNAIL_STYLE_GUIDE.md), 3840×2160 master
+  + 1280×720 upload copy, 3 A/B candidates.
+- Shorts: title 30–50 chars, `hook_text` ≤8 words with a
+  number/contradiction/question, narration 55–100 words (hook first
+  line, payoff last), `loop_close` echoing the opening, ≥6 vertical
+  scenes, 15 hashtags.
 
 ## Troubleshooting
 

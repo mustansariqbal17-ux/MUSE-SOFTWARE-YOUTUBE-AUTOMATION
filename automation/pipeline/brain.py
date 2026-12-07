@@ -169,7 +169,7 @@ future events; no predictions or financial advice):
 
 Output markdown with exactly these sections:
 # Title (40-60 chars, contradiction + named entity + concrete number)
-## Thumbnail text (max 3 words, no title-word repeat)
+## Thumbnail (Cinematic Editorial 2027: 3 concepts, each composition type + 0-4 words ivory/gold, hero image prompt with left negative space, no title-word repeat, no SECRET/HIDDEN/SHOCKING unless genuinely apt)
 ## Beats
 Ten beats. For each: "### Beat N — name" then "Narration:" paragraph.
 Total narration 760-850 words. Beat 1 hook number first, no intro.
@@ -183,7 +183,10 @@ sources named in the research, credits line, then exactly 15 hashtags
 ## Tags
 Comma-separated tags, about 450-500 characters total.
 ## Shorts
-Two Shorts: title (30-50 chars) + which beat/moment + hook line.
+Two standalone Shorts (original edits, not crops): title (30-50 chars),
+hook_text (max 8 words, number/contradiction/question), narration
+70-110 words with hook in the first line, payoff in the final seconds,
+final line echoing the opening for the loop, vertical footage keywords.
 ## Fact gaps
 Bullet list of anything the script needed that the research did not
 prove. Write "none" only if truly none. Never paper over a gap in the
@@ -197,9 +200,12 @@ narration — soften or cut the claim and list it here."""
 SPEC_GUIDE = """Spec JSON format (validated by pipeline/spec.py):
 {
  "title": "40-60 chars",
- "thumbnail": {"lines": [{"text": "24", "color": "gold"},
-                          {"text": "OF 27", "color": "white"}],
-               "motif": "document|coin|dots|bars|none"},
+ "thumbnail": {"lines": [{"text": "OIL &", "color": "ivory"},
+                          {"text": "DOLLARS", "color": "gold_bright"}],
+               "composition": "symbolic_hero|power_portrait|intelligence_map|evidence|photomontage",
+               "hero_prompt": "cinematic photomontage hero, one dominant subject, deep teal/obsidian + ivory/antique gold, clean negative space left third, no text, no fake logos, no living-person likeness",
+               "palette": {"teal": "#164B54"}},
+ "thumbnail_candidates": ["3 thumbnail objects as above, genuinely different concepts"],
  "output": {"width": 1920, "height": 1080},
  "description": {"answer": "first two lines...",
                  "sources": ["..."], "hashtags": ["#...", "... x15"]},
@@ -227,10 +233,24 @@ SPEC_GUIDE = """Spec JSON format (validated by pipeline/spec.py):
    "pills": [{"anchor": "phrase as spoken", "big": "€115 BILLION",
               "small": "UKRAINE, 2027"}]
  }],
- "shorts": [{"title": "30-50 chars",
-             "ranges": [{"beat": 1, "from": "anchor phrase"}]},
-            {"title": "...", "ranges": [{"beat": 7}]}]
+ "shorts": [{"title": "30-50 chars", "hook_text": "<=8 words, number/?",
+             "narration": "65-90 words, hook first line, payoff last, "
+                          "final line echoes opening (loop)",
+             "loop_close": "final echo line",
+             "scenes": [{"keywords": "ocean waves",
+                         "fallback_keywords": ["sea coast"]},
+                        {"keywords": "cargo ship",
+                         "fallback_keywords": ["ship sea"],
+                         "from": "verbatim anchor phrase"}],
+             "pills": [{"anchor": "verbatim phrase", "big": "36 HOURS",
+                        "small": "SUBLABEL"}],
+             "hashtags": ["#...", "... x15"]},
+            {"title": "...", "...": "second standalone Short, same shape"}]
 }
+Shorts are ORIGINAL standalone edits (own narration + vertical Coverr
+footage + karaoke captions), never crops of the long. 8-12 scenes each,
+broad literal keywords. (Legacy range-cut shorts still validate but do
+not use them for new specs.)
 Rules: scenes after the first in a beat need a "from" anchor that
 appears verbatim (word sequence) in that beat's narration; anchors in
 spoken order. Map country names are Natural Earth names (e.g.
@@ -242,7 +262,7 @@ document scene across the video, kept as tight inserts so Coverr
 footage stays >=90% of screen time: most beats are coverr-led, graphics
 sit between coverr scenes with from/until anchors. One pill per spoken
 number/place/date, anchor verbatim in narration. Exactly 15 hashtags.
-Thumbnail max 3 words total, no title-word repeat."""
+Thumbnail Cinematic Editorial 2027: 0-4 words, composition type + hero_prompt, ivory/gold Anton type, palette obsidian/teal/ivory/antique gold/crimson adapted per story, no heavy outlines/arrows/circles, no generic SECRET/HIDDEN/SHOCKING, complements title."""
 
 
 def spec(script_text):
@@ -478,3 +498,70 @@ Give at most {count} topics, best first."""
     entries += more
     raw = {"searches": evidence, "stats": stats}
     return parsed, raw, entries, stats
+
+
+# ------------------------------------------------- standalone Shorts (v2)
+
+def shorts(script_text, count=2):
+    """Write standalone trending Short concepts from the day's script /
+    research. DeepSeek V4.1 Flash ONLY (chat()). Validated in code with
+    one repair round-trip. Returns ({"shorts": [...]}, errors, entries)."""
+    from .spec import validate_short
+    prompt = f"""Write {count} standalone YouTube Shorts for this video's
+topic. They are ORIGINAL edits with their own narration, not crops of
+the long. Use ONLY facts in the script/research below; invent nothing;
+attribute disputed claims; no predictions or financial advice.
+
+SCRIPT / RESEARCH:
+{script_text}
+
+2026 Shorts format (hard rules):
+- One idea per Short. Hook in the first 1.5 seconds: opening line AND
+  hook_text carry a concrete number, a contradiction, or a question.
+  No intro, no "welcome", no channel name.
+- Narration 65-90 words (30-45 seconds spoken at channel TTS pace). Delay the payoff to
+  the final seconds; end each middle sentence on an open loop.
+- loop_close: the final spoken line echoes the opening words/number so
+  the Short loops seamlessly. The narration must END with that line.
+- Title 30-50 characters, curiosity, honest (no clickbait the Short
+  does not pay off).
+- hook_text: max 8 words, big on-screen text for the first 2 seconds.
+- scenes: 8-12 vertical stock scenes. keywords broad 2-3 words,
+  literal visual match to the narration at that point. Coverr's
+  VERTICAL pool is thin (verified: 'volcano'/'ship' return zero
+  vertical hits; single broad words work best: sea, waves, water,
+  beach, coast, mountain, city, aerial, fire, storm, island). Prefer
+  those visuals; always give 1-2 broader fallback_keywords from that
+  list. "from" is an anchor phrase copied verbatim from
+  the narration where the scene starts (first scene needs none).
+- pills: one per spoken number/place/date, anchor verbatim in the
+  narration, big text short (e.g. "36 HOURS"), small sublabel.
+- hashtags: exactly 15, top 3 first.
+- Mention the full video once, naturally, near the end (funnel to the
+  long); do not beg for likes/subscribes.
+
+Return ONLY JSON:
+{{"shorts": [{{"title": "...", "hook_text": "...",
+"narration": "...", "loop_close": "...",
+"scenes": [{{"keywords": "...", "fallback_keywords": ["..."]}},
+{{"keywords": "...", "fallback_keywords": ["..."],
+"from": "verbatim anchor phrase"}}],
+"pills": [{{"anchor": "verbatim phrase", "big": "...", "small": "..."}}],
+"hashtags": ["#...", "... x15"]}}]}}"""
+    parsed, entries = chat_json("shorts", prompt, max_tokens=16000)
+    errors = []
+    for i, short in enumerate(parsed.get("shorts") or []):
+        errors += [f"short {i + 1}: {m}" for m in validate_short(short)]
+    if len(parsed.get("shorts") or []) != count:
+        errors.append(f"wanted {count} shorts, got "
+                      f"{len(parsed.get('shorts') or [])}")
+    if errors:
+        repair = (prompt + "\n\nYour previous reply failed validation:\n- "
+                  + "\n- ".join(errors)
+                  + "\nReturn the corrected FULL JSON object only.")
+        parsed, more = chat_json("shorts-repair", repair, max_tokens=16000)
+        entries += more
+        errors = []
+        for i, short in enumerate(parsed.get("shorts") or []):
+            errors += [f"short {i + 1}: {m}" for m in validate_short(short)]
+    return parsed, errors, entries

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated video production for <YOUR CHANNEL NAME>.
+"""Automated video production for your documentary channel.
 
 Usage: python3 automation/run.py <spec.json> <output_dir>
 
@@ -19,7 +19,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from pipeline import assemble, audio, coverr as coverr_mod, graphics, qc, shorts
+from pipeline import (assemble, audio, coverr as coverr_mod, graphics, qc,
+                      shorts, shorts_v2, thumbnails)
 from pipeline.spec import load_spec
 from pipeline.tts import render_beats
 from pipeline.util import PipelineError, log
@@ -98,8 +99,44 @@ def main(argv):
 
     log('[6/7] thumbnail + shorts')
     thumb_path = os.path.join(out_dir, 'thumbnail-1280.jpg')
-    graphics.render_thumbnail(spec['thumbnail'], thumb_path)
-    short_results = shorts.make_shorts(spec, beats, long_path, work_dir, out_dir)
+    # Cinematic Editorial 2027 (THUMBNAIL_STYLE_GUIDE.md): hero_image/map
+    # specs render via thumbnails.py (3840 master + 1280); legacy motif
+    # specs fall back to graphics so old runs never break.
+    thumb_spec = spec['thumbnail']
+    thumb_info = {'file': 'thumbnail-1280.jpg'}
+    try:
+        thumb_info.update(thumbnails.render_thumbnail_v2(
+            thumb_spec, os.path.join(out_dir, 'thumbnail-3840.jpg'),
+            thumb_path))
+        thumb_info['style'] = 'cinematic-editorial-2027'
+        if spec.get('thumbnail_candidates'):
+            thumb_info['candidates'] = thumbnails.render_candidates(
+                spec['thumbnail_candidates'], out_dir)
+    except (ValueError, FileNotFoundError, KeyError) as exc:
+        log(f'thumbnail v2 unavailable ({exc}); legacy thumbnail')
+        graphics.render_thumbnail(thumb_spec, thumb_path)
+        thumb_info['style'] = 'legacy-fallback'
+    # Shorts: standalone originals (narration+scenes, shorts_v2) and/or
+    # legacy range-cuts from the long; naming follows spec order.
+    short_results, short_clip_ids = [], []
+    for idx, short in enumerate(spec.get('shorts') or []):
+        if short.get('narration') or short.get('scenes'):
+            result = shorts_v2.render_short(
+                short, os.path.join(out_dir, shorts_v2.NAMES[idx]),
+                os.path.join(work_dir, f'short{idx + 1}'), CACHE_DIR,
+                registry, excluded_ids=[c['id'] for c in clips] + short_clip_ids,
+                label=f'short{idx + 1}')
+            short_clip_ids += [c['id'] for c in result['clips']]
+            short_results.append(result)
+        else:
+            legacy = shorts.make_shorts({'shorts': [short]}, beats,
+                                        long_path, work_dir, out_dir)[0]
+            target = shorts_v2.NAMES[idx]
+            if legacy['file'] != target:
+                os.replace(os.path.join(out_dir, legacy['file']),
+                           os.path.join(out_dir, target))
+                legacy['file'] = target
+            short_results.append(legacy)
 
     log('[7/7] QC')
     qc_result = qc.run_qc(long_path, short_results, segments, pills,
@@ -113,6 +150,9 @@ def main(argv):
     for clip in clips:
         if clip['id'] not in registry['used']:
             registry['used'].append(clip['id'])
+    for clip_id in short_clip_ids:
+        if clip_id not in registry['used']:
+            registry['used'].append(clip_id)
     coverr_mod.save_registry(registry)
 
     report = dict(
@@ -128,8 +168,7 @@ def main(argv):
                        ('id', 'title', 'width', 'height', 'duration',
                         'premium', 'ping_ok')} for c in clips],
         loudnorm_measured=meas,
-        thumbnail=dict(file='thumbnail-1280.jpg',
-                       bytes=os.path.getsize(thumb_path)),
+        thumbnail=dict(thumb_info, bytes=os.path.getsize(thumb_path)),
         shorts=short_results,
         qc=qc_result,
     )
@@ -152,11 +191,28 @@ def main(argv):
     summary += [f"  {'PASS' if c['ok'] else 'FAIL'} {c['name']}: {c['detail']}"
                 for c in qc_result['checks']]
     summary += [f"  WARNING: {w}" for w in qc_result['warnings']]
+    # combined Shorts QC (standalone v2 shorts carry their own checks)
+    for s in short_results:
+        sqc = s.get('qc')
+        if sqc:
+            summary.append(
+                f"short QC {s['file']} {s['title']!r}: "
+                + ('ALL PASS' if not sqc['hard_fail'] else 'HARD FAIL')
+                + f" ({s.get('cuts')} cuts, {s.get('caption_chunks')} "
+                  f"caption chunks, hook {s.get('hook_text')!r})")
+            summary += [f"  {'PASS' if c['ok'] else 'FAIL'} {c['name']}: "
+                        f"{c['detail']}" for c in sqc['checks']]
+            summary += [f"  WARNING: {w}" for w in sqc['warnings']]
+            summary.append(f"  contact sheet: {sqc['contact_sheet']}")
+            summary.append(f"  AI disclosure: {s.get('ai_disclosure')}")
+            summary.append(f"  related video: {s.get('related_video')}")
     text = '\n'.join(summary) + '\n'
     with open(os.path.join(out_dir, 'summary.txt'), 'w') as f:
         f.write(text)
     print('\n' + text)
-    return 1 if qc_result['hard_fail'] else 0
+    shorts_fail = any((s.get('qc') or {}).get('hard_fail')
+                      for s in short_results)
+    return 1 if (qc_result['hard_fail'] or shorts_fail) else 0
 
 
 if __name__ == '__main__':

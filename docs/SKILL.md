@@ -9,9 +9,11 @@ The reusable method for operating a faceless documentary channel end-to-end. Acc
 ## The daily cycle (same-day, in order)
 1. **Learn first** — read `LEARNING_PLAYBOOK.md` and apply its current lessons (topic patterns, hooks, thumbnail rules, SEO).
 2. **Topic** — scan the day's top trending topics in the history/geography/economics documentary space + news hooks; pick one original evergreen-with-a-hook topic not already in the production log.
-3. **Script** — original narration, 12–15 min long-form (~1,800–2,200 words, hook in the first 30 s) + a 45–60 s Short from the same research. Verify key facts against primary sources.
-4. **Visuals in Google Flow** (owner's Google AI Pro account) — Veo clips for hook/key moments, AI stills/maps/charts for the rest (stills are free). Credit budget is a hard constraint (below).
-5. **Voice + assembly** — TTS narration (documentary pace ~150 wpm; slow the render if it runs fast), stitch with ffmpeg (Ken Burns stills, muted clip audio, charts/cards), loudness-normalise to about −14 LUFS, custom thumbnail (bold, 3–4 words).
+3. **Script** — original narration (~6 min long, number-led hook in the first 10 s) + 2 standalone Short concepts from the same research. Verify key facts against primary sources; the AI brain drafts, a human fact-checks every number.
+4. **Visuals** — 90% licensed Coverr Pro ultra-HD footage (largest rendition), ~10% own maps/charts/document graphics; never copyrighted or sponsored partner content.
+5. **Voice + assembly** — one integrated builder command renders long + Cinematic Editorial 2027
+   thumbnail (3840×2160 + 1280 copy, 3 A/B candidates; guide:
+   docs/THUMBNAIL_STYLE_GUIDE.md) + description + 2 trending Shorts (hook in 1.5 s, karaoke captions, loop close) + QC. Separate-audio loudnorm ≈ −16 LUFS with envelope gate; everything on screen synced to the voice.
 6. **Compliance gate** — every gate in `PRE_UPLOAD_CHECKLIST.md` must pass; AI/altered-content disclosure set on every upload; if anything is doubtful, hold the upload and report.
 7. **SEO upload** — keyword + hashtag research first; title on the strongest keyword + honest hook; keyword-rich description opening; researched tags; top 3 hashtags; pinned source comment on the long video; Short cross-links the long video; publish in US prime hours when possible; max 2 uploads/day.
 8. **Log + report** — append results and credit spend to `PRODUCTION_LOG.md`; report titles, URLs, credits and blockers to the user.

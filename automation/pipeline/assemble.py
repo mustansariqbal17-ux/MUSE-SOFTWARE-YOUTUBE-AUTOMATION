@@ -258,7 +258,7 @@ def render_long(seg_files, pills, audio_final, total, work_dir, out_path,
     video_fade = os.path.join(work_dir, 'video-fade.mp4')
     run(['ffmpeg', '-y', '-v', 'error', '-i', video_only,
          '-vf', ','.join(filters), '-t', f'{total:.3f}', '-r', str(FPS),
-         '-c:v', 'libx264', '-preset', 'veryfast', '-threads', '4', '-crf', '24',
+         '-c:v', 'libx264', '-preset', 'veryfast', '-threads', '4', '-crf', '26',
          '-an', video_fade])
     run(['ffmpeg', '-y', '-v', 'error', '-i', video_fade, '-i', audio_final,
          '-map', '0:v', '-map', '1:a', '-c', 'copy', '-t', f'{total:.3f}',
