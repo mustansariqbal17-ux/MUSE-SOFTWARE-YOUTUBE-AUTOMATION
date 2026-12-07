@@ -126,9 +126,19 @@ Already have a script/spec? Skip straight to step 5. See
 `automation/examples/spec-example.json` for a complete worked spec, and
 [docs/HOW_TO_USE.md](docs/HOW_TO_USE.md) for the step-by-step guide.
 
+## New system? Start here
+
+**[docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md)** is the complete
+installation guide for a brand-new computer (written for a new person or
+a new AI agent): system requirements, every software download with
+official links, which API keys are required and how to get/store them
+safely, step-by-step install + verification commands, how the daily
+process works end to end, troubleshooting, and the rules that must never
+break.
+
 ## Requirements
 
-- Python 3.10+
+- Python 3.11+ (3.10 also works)
 - FFmpeg + ffprobe on PATH
 - A TTS command-line tool (see Configuration — bring your own voice)
 - Coverr account with API access (Pro plan for premium/UHD downloads)
